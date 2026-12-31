@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pedido Oficial — Quer Sair Comigo? ✨ (v3)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050b1f;
+      --card: #0b1736;
+      --elev: #122452;
+      --border: #27407c;
+      --text: #eef4ff;
+      --muted: #a9bde0;
+      --accent: #e11d2e;
+      --accent-fg: #ffffff;
+      --blue: #3b82f6;
+      --blue-light: #93c5fd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.28), transparent 65%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem;
+      overflow-x: hidden;
+      user-select: none;
+    }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+    .top-bar { font-size: 0.75rem; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.75rem; text-align: center; }
+    .card {
+      width: 100%; max-width: 430px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 1.35rem; padding: 1.6rem; box-shadow: 0 24px 48px rgba(0,0,0,0.45);
+      position: relative; z-index: 10; animation: pop 0.45s ease forwards;
+    }
+    .hidden { display: none; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+    .icon {
+      width: 3.4rem; height: 3.4rem; margin: 0 auto 0.75rem; border-radius: 1rem;
+      background: var(--elev); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      animation: float 3.8s ease-in-out infinite;
+    }
+    h1 { font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+    .sub { text-align: center; color: var(--muted); font-size: 0.86rem; line-height: 1.5; margin-bottom: 1.15rem; }
+    .movie-box { background: var(--elev); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem; margin-bottom: 1.15rem; }
+    .movie-head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+    .tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+    .title { font-size: 1.15rem; font-weight: 800; margin-top: 0.15rem; }
+    .badge { font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 0.4rem; background: var(--card); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding-top: 0.8rem; font-size: 0.8rem; }
+    .meta-lbl { color: var(--muted); font-size: 0.7rem; }
+    .meta-val { font-weight: 700; }
+    .list-head { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 0.55rem; }
+    .list { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1rem; }
+    .item { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.6rem 0.7rem; border-radius: 0.8rem; background: var(--elev); border: 1px solid var(--border); font-size: 0.78rem; line-height: 1.4; cursor: pointer; }
+    .item input { margin-top: 0.15rem; accent-color: var(--accent); }
+    .dodge-msg { text-align: center; font-size: 0.78rem; color: var(--muted); min-height: 1.25rem; margin-bottom: 0.75rem; font-weight: 500; }
+    .arena { display: flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 3.4rem; position: relative; }
+    .btn-yes {
+      background: var(--accent); color: var(--accent-fg); border: none; padding: 0.85rem 1.2rem;
+      border-radius: 0.85rem; font-family: inherit; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(225,29,46,0.38); transition: transform 0.2s; z-index: 10;
+    }
+    .btn-no {
+      background: var(--elev); color: var(--muted); border: 1px solid var(--border); padding: 0.85rem 0.9rem;
+      border-radius: 0.85rem; font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); touch-action: none; z-index: 20;
+    }
+    .divider { border-bottom: 2px dashed var(--border); margin: 1rem -1.6rem; }
+    .row { display: flex; justify-content: space-between; padding: 0.48rem 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .row:last-child { border-bottom: none; }
+    .terms { margin-top: 0.9rem; padding: 0.9rem; border-radius: 0.85rem; background: var(--elev); border: 1px solid var(--border); font-size: 0.75rem; line-height: 1.5; }
+    .terms-title { font-weight: 700; color: var(--accent); margin-bottom: 0.4rem; }
+    .terms ul { list-style: none; color: var(--muted); display: flex; flex-direction: column; gap: 0.38rem; }
+    .terms strong { color: var(--text); }
+    .stamp { margin-top: 0.85rem; padding: 0.75rem; border-radius: 0.85rem; border: 1px dashed var(--accent); background: rgba(225,29,46,0.10); text-align: center; font-size: 0.78rem; line-height: 1.4; }
+    .btn-back { display: block; width: 100%; background: none; border: none; color: var(--muted); font-family: inherit; font-size: 0.75rem; margin-top: 0.7rem; cursor: pointer; }
+    footer { font-size: 0.74rem; color: var(--muted); margin-top: 1rem; text-align: center; }
+    .opcao { align-items: center; }
+    .opcao.marcada { border-color: var(--accent); background: rgba(225,29,46,0.10); }
+    .opcao .check { margin-left: auto; color: var(--accent); font-weight: 800; visibility: hidden; }
+    .opcao.marcada .check { visibility: visible; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.6rem; }
+    .fields label { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; display: flex; flex-direction: column; gap: 0.35rem; }
+    .fields input {
+      background: var(--elev); border: 1px solid var(--border); border-radius: 0.8rem;
+      color: var(--text); font-family: inherit; font-size: 0.85rem; padding: 0.65rem 0.7rem;
+      color-scheme: dark; width: 100%;
+    }
+    .erro { text-align: center; font-size: 0.78rem; color: var(--muted); min-height: 1.25rem; margin-bottom: 0.75rem; font-weight: 500; }
+    .btn-zap {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--accent); color: #fff; padding: 1.05rem 1.2rem;
+      border: none; cursor: pointer; font-family: inherit;
+      border-radius: 0.9rem; font-size: 1rem; font-weight: 800;
+      box-shadow: 0 10px 24px rgba(225,29,46,0.35);
+    }
+    .btn-zap:active { transform: scale(0.99); }
+    .chips { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1rem; }
+    .chip { padding:0.55rem 0.8rem; border-radius:999px; background:var(--elev); border:1px solid var(--border); font-size:0.78rem; font-weight:600; cursor:pointer; }
+    .chip.marcada { border-color:var(--accent); background:rgba(225,29,46,0.12); color:#fff; }
+
+    .player { width:100%; max-width:430px; background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:0.8rem 1rem; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.8rem; position:relative; z-index:10; box-shadow:0 16px 32px rgba(0,0,0,0.4); }
+    .player-cover { width:2.6rem; height:2.6rem; border-radius:0.75rem; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:1.3rem; background:linear-gradient(135deg,var(--blue),var(--accent)); }
+    .player-info { flex:1; min-width:0; }
+    .player-title { font-size:0.85rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .player-sub { font-size:0.72rem; color:var(--blue-light); }
+    .player-btn { border:none; cursor:pointer; font-family:inherit; font-weight:800; }
+    #playBtn { width:2.6rem; height:2.6rem; border-radius:50%; background:var(--accent); color:#fff; font-size:1rem; box-shadow:0 8px 18px rgba(225,29,46,0.4); flex:0 0 auto; }
+    #nextBtn { background:var(--elev); color:var(--text); border:1px solid var(--border); border-radius:0.65rem; padding:0.5rem 0.65rem; font-size:0.72rem; flex:0 0 auto; }
+    .config-input { width:100%; background:var(--elev); border:1px solid var(--border); border-radius:0.85rem; color:var(--text); font-family:inherit; font-size:1rem; padding:0.9rem; margin-bottom:0.7rem; }
+    .config-link { width:100%; background:var(--elev); border:1px dashed var(--accent); border-radius:0.85rem; color:var(--blue-light); font-family:inherit; font-size:0.78rem; padding:0.8rem; margin:0.7rem 0; word-break:break-all; }
+    .btn-sec { display:block; width:100%; text-align:center; background:var(--elev); color:var(--text); border:1px solid var(--border); padding:0.95rem; border-radius:0.9rem; font-family:inherit; font-size:0.92rem; font-weight:800; cursor:pointer; margin-top:0.6rem; text-decoration:none; }
+    #ytAudio { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:-9999px; top:-9999px; }
+  
+    /* mobile/WhatsApp */
+    html{-webkit-text-size-adjust:100%}
+    body{min-height:100dvh;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+    .chip,.opcao,.item{min-height:44px}
+    .chip{display:inline-flex;align-items:center}
+    #playBtn{width:3rem;height:3rem}
+    #nextBtn{min-height:44px}
+    .btn-yes,.btn-no,.btn-zap,.btn-sec{min-height:48px}
+    .fields input{font-size:1rem;min-height:48px;min-width:0}
+    .fields label{min-width:0}
+    @media(max-width:380px){.card{padding:1.15rem}.fields{grid-template-columns:1fr 1fr;gap:.45rem}}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <header class="top-bar">❤️ Pedido Oficial • Resposta Única ✨</header>
+
+
+  <div class="player hidden" id="player" aria-label="Player de música">
+    <div class="player-cover">🎵</div>
+    <div class="player-info">
+      <div id="trackTitle" class="player-title">Perfect — Ed Sheeran</div>
+      <div id="trackSub" class="player-sub">Toque no ▶ pra ouvir aqui mesmo 🎧</div>
+    </div>
+    <button id="nextBtn" class="player-btn" type="button">⏭ Trocar</button>
+    <button id="playBtn" class="player-btn" type="button" aria-label="Tocar música">▶</button>
+  </div>
+  <iframe id="ytAudio" title="Áudio" allow="autoplay; encrypted-media" aria-hidden="true" tabindex="-1"></iframe>
+
+  <section id="config" class="card hidden">
+    <div class="icon">🔗</div>
+    <div style="text-align:center;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;margin-bottom:0.25rem;">Antes de enviar</div>
+    <h1>Pra onde vai a confirmação? 💌</h1>
+    <p class="sub">Coloca o <strong>teu WhatsApp</strong> (com DDD). A gente gera um link pronto: quem abrir, responde o pedido e a confirmação cai direto no teu número.</p>
+    <label style="font-size:0.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;display:block;margin-bottom:0.35rem;">📱 Teu WhatsApp com DDD</label>
+    <input id="meuNumero" class="config-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="(85) 99999-9999" />
+    <p id="configErro" class="erro"></p>
+    <button id="gerarLink" type="button" class="btn-zap">Gerar link pronto 🔗</button>
+    <div id="linkBox" class="hidden">
+      <div id="linkPronto" class="config-link"></div>
+      <button id="copiarLink" type="button" class="btn-zap">Copiar link 📋</button>
+      <a id="abrirPrevia" class="btn-sec" href="#" target="_blank" rel="noopener">Abrir prévia 👀</a>
+      <p class="sub" style="margin-top:0.8rem;margin-bottom:0;">É esse link que tu manda pra pessoa. Não manda o link sem o número 😉</p>
+    </div>
+  </section>
+
+  <main id="step1" class="card hidden">
+    <div class="icon">❤️</div>
+    <h1>Quer sair comigo? ✨</h1>
+    <p class="sub">Pensei bem, ensaiei no espelho e criei coragem. Agora só falta a sua resposta pra gente marcar esse rolê (spoiler: tem um botão bem mais bonito que o outro 😌).</p>
+
+    <div class="movie-box">
+      <div class="movie-head">
+        <div>
+          <div class="tag">💌 Pedido Oficial</div>
+          <div class="title">Saída comigo</div>
+        </div>
+        <span class="badge">Rolê / Comédia</span>
+      </div>
+      <div class="meta">
+        <div><div class="meta-lbl">❤️ Status</div><div class="meta-val">Aguardando o sim</div></div>
+        <div><div class="meta-lbl">⏰ Validade</div><div class="meta-val">Sem prazo, mas não demora</div></div>
+      </div>
+    </div>
+
+    <div class="list-head">
+      <span>🎒 Motivos oficiais pra aceitar:</span>
+      <span style="color:var(--accent)">4 itens</span>
+    </div>
+    <div class="list">
+      <label class="item"><input type="checkbox" checked /><span><strong>Companhia nota 10:</strong> pra cinema, praia, lanche e conversa boa sem pressa 😌</span></label>
+      <label class="item"><input type="checkbox" checked /><span><strong>Risada garantida:</strong> memes, histórias e áudios inclusos no pacote 😂</span></label>
+      <label class="item"><input type="checkbox" checked /><span><strong>Dividir as besteiras:</strong> pipoca, doce e lanche sempre com alguém pra rachar 🍫🥤</span></label>
+      <label class="item"><input type="checkbox" checked /><span><strong>Um sorriso garantido:</strong> porque a expectativa pra esse rolê já está lá em cima ✨</span></label>
+    </div>
+
+    <p id="msg" class="dodge-msg">Confirme abaixo e oficializa essa saída de uma vez 👇</p>
+
+    <div class="arena">
+      <button id="yes" type="button" class="btn-yes">Sim! ❤️</button>
+      <button id="no" type="button" class="btn-no">Não 🙈</button>
+    </div>
+  </main>
+
+  <section id="step2" class="card hidden">
+    <div class="icon">🎉</div>
+    <div style="text-align:center;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;margin-bottom:0.25rem;">Resposta Registrada • Ela Disse Sim ✨</div>
+    <h1>É oficial então! 😊🎉</h1>
+    <p class="sub" style="margin-bottom:0;">Agora escolhe como vai ser a nossa saída:</p>
+
+    <div class="divider"></div>
+
+    <div class="list-head">
+      <span>❤️ Escolhe o rolê:</span>
+      <span style="color:var(--accent)">3 opções</span>
+    </div>
+    <div class="list">
+      <div class="item opcao" data-opcao="Cinema"><span><strong>Cinema 🎬</strong><br /><span style="color:var(--muted)">Filme, pipoca e mão dada no escuro</span></span><span class="check">✓</span></div>
+      <div class="item opcao" data-opcao="Jantar"><span><strong>Jantar 🍝</strong><br /><span style="color:var(--muted)">Comida boa e conversa sem pressa</span></span><span class="check">✓</span></div>
+      <div class="item opcao" data-opcao="Noite de filmes"><span><strong>Noite de filmes 🍿</strong><br /><span style="color:var(--muted)">Cobertor, besteiras e maratona</span></span><span class="check">✓</span></div>
+    </div>
+
+
+    <div class="list-head">
+      <span>📍 Local:</span>
+      <span style="color:var(--accent)">5 opções</span>
+    </div>
+    <div class="chips" data-grupo="local">
+      <span class="chip" data-valor="Shopping">🛍️ Shopping</span>
+      <span class="chip" data-valor="Praia">🌊 Praia</span>
+      <span class="chip" data-valor="Restaurante">🍽️ Restaurante</span>
+      <span class="chip" data-valor="Em casa">🏠 Em casa</span>
+      <span class="chip" data-valor="Você escolhe">❤️ Você escolhe</span>
+    </div>
+
+    <div class="fields">
+      <label>📅 Dia<input type="date" id="dia" /></label>
+      <label>⏰ Horário<input type="time" id="hora" /></label>
+    </div>
+
+    <div>
+      <div class="row"><span style="color:var(--muted)">❤️ Status</span><strong>Saída confirmada</strong></div>
+      <div class="row"><span style="color:var(--muted)">🎬 Rolê</span><strong id="resumo-encontro">—</strong></div>
+      <div class="row"><span style="color:var(--muted)">📍 Local</span><strong id="resumo-local">—</strong></div>
+      <div class="row"><span style="color:var(--muted)">📅 Quando</span><strong id="resumo-quando">—</strong></div>
+      <div class="row"><span style="color:var(--muted)">✨ Companhia</span><strong>Nota 10/10</strong></div>
+    </div>
+
+    <div class="terms">
+      <div class="terms-title">📜 Regrinhas Oficiais da Saída (Letra Miúda):</div>
+      <ul>
+        <li>• <strong>Cláusula do Sim:</strong> O clique no botão anterior já foi registrado — impossível voltar atrás agora! ✨</li>
+        <li>• <strong>Cláusula das Besteiras:</strong> Dividir os doces e lanches é altamente recomendado pelo Ministério dos Bons Rolês. 🍫🥤</li>
+        <li>• <strong>Cláusula do Filme Ruim:</strong> Se o filme for péssimo, a companhia salva a noite e ainda rende risada. 😂</li>
+        <li>• <strong>Cláusula da Repetição:</strong> Se o rolê for bom, fica automaticamente liberado marcar o próximo. ❤️</li>
+      </ul>
+    </div>
+
+    <div class="stamp">
+      <strong>✨ Agora é só confirmar no WhatsApp!</strong><br />
+      <span style="color:var(--muted)">(Spoiler: eu já estava contando com esse sim 😊)</span>
+    </div>
+
+    <p id="erro" class="erro" style="margin-top:0.9rem;">Escolhe o rolê, o local, o dia e o horário ❤️</p>
+    <button id="zap" type="button" class="btn-zap">Confirmar no WhatsApp 💌</button>
+
+    <button id="back" type="button" class="btn-back">← Voltar para a pergunta</button>
+  </section>
+
+  <footer>Pedido Oficial • O "não" está temporariamente indisponível ❤️</footer>
+
+  <script>
+    // v3: número de quem envia vem da URL (?para= ou ?numero=)
+    function normalizarNumero(bruto) {
+      let d = String(bruto || '').replace(/\D/g, '');
+      if (d.startsWith('00')) d = d.slice(2);
+      if (!d) return '';
+      if (d.length === 10 || d.length === 11) d = '55' + d; // faltou DDI
+      if (d.length < 12 || d.length > 13) return '';
+      return d;
+    }
+    const params = new URLSearchParams(location.search);
+    const numeroDestino = normalizarNumero(params.get('para') || params.get('numero') || '');
+    const configEl = document.getElementById('config');
+    if (numeroDestino) {
+      document.getElementById('player').classList.remove('hidden');
+      document.getElementById('step1').classList.remove('hidden');
+    } else {
+      configEl.classList.remove('hidden');
+      let linkGerado = '';
+      const gerar = function () {
+        const n = normalizarNumero(document.getElementById('meuNumero').value);
+        const erroEl = document.getElementById('configErro');
+        if (!n) { erroEl.textContent = 'Confere o número: precisa do DDD + número 📱'; return ''; }
+        erroEl.textContent = '';
+        linkGerado = location.origin + location.pathname + '?para=' + n;
+        document.getElementById('linkPronto').textContent = linkGerado;
+        document.getElementById('abrirPrevia').href = linkGerado;
+        document.getElementById('linkBox').classList.remove('hidden');
+        return linkGerado;
+      };
+      document.getElementById('gerarLink').addEventListener('click', gerar);
+      document.getElementById('meuNumero').addEventListener('input', function () {
+        document.getElementById('linkBox').classList.add('hidden');
+      });
+      document.getElementById('copiarLink').addEventListener('click', async function () {
+        const link = linkGerado || gerar();
+        if (!link) return;
+        const btn = document.getElementById('copiarLink');
+        try { await navigator.clipboard.writeText(link); btn.textContent = 'Link copiado! ✅'; }
+        catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = link; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); btn.textContent = 'Link copiado! ✅'; }
+          catch (e2) { btn.textContent = 'Copia o link acima 📋'; }
+          ta.remove();
+        }
+        setTimeout(function () { btn.textContent = 'Copiar link 📋'; }, 2500);
+      });
+    }
+
+
+    // Player só de áudio (sem vídeo visível)
+    const tracks = [
+      { id: '2Vv-BfVoq4g', title: 'Perfect — Ed Sheeran' },
+      { id: 'yC9_k_0vm48', title: 'Sertanejo romântico (ao vivo)' },
+      { id: 'MWh78SM5G7k', title: 'Oceano — Djavan' },
+      { id: '450p7goxZqg', title: 'All of Me — John Legend' },
+      { id: '2I0oTDf6GR4', title: 'Lo-fi romântico' }
+    ];
+    let trackIdx = 0, playing = false, loaded = false;
+    const yt = document.getElementById('ytAudio');
+    const playBtn = document.getElementById('playBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackSub = document.getElementById('trackSub');
+    function ytCmd(func) { if (yt.contentWindow) yt.contentWindow.postMessage(JSON.stringify({event:'command', func:func, args:[]}), '*'); }
+    function loadTrack(autoplay) {
+      yt.src = 'https://www.youtube-nocookie.com/embed/' + tracks[trackIdx].id + '?autoplay=' + (autoplay?1:0) + '&playsinline=1&enablejsapi=1&controls=0';
+      loaded = true;
+    }
+    function updatePlayer() {
+      trackTitle.textContent = tracks[trackIdx].title;
+      playBtn.textContent = playing ? '⏸' : '▶';
+      trackSub.textContent = playing ? 'Tocando aqui mesmo 🎧' : 'Toque no ▶ pra ouvir aqui mesmo 🎧';
+    }
+    playBtn.addEventListener('click', function () {
+      if (!loaded) { loadTrack(true); playing = true; }
+      else if (playing) { ytCmd('pauseVideo'); playing = false; }
+      else { ytCmd('playVideo'); playing = true; }
+      updatePlayer();
+    });
+    nextBtn.addEventListener('click', function () {
+      trackIdx = (trackIdx + 1) % tracks.length;
+      if (loaded) loadTrack(playing);
+      updatePlayer();
+    });
+    updatePlayer();
+
+    let count = 0;
+    const phrases = [
+      'Erro 403: Esse botão não está funcionando hoje! 😌',
+      'Multa por tentativa de recusar: vai ter que escolher o doce do encontro! 🍫',
+      'Opa, escorregou! O botão certo é o vermelho, ali do lado 👉',
+      'Nem brinca! Já estava contando com esse sim ✨',
+      'Esse botão foi desativado por motivos de força maior 🙈❤️',
+      'Pode clicar no outro sem medo, prometo que vai ser divertido! 😊✨'
+    ];
+    const labels = ['Não 🙈', 'Será? 👀', 'Opa, errei! 🏃‍♂️', 'Bloqueado! 😌', 'Aqui não! ✨', 'É sim! ❤️'];
+
+    const msg = document.getElementById('msg');
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const back = document.getElementById('back');
+
+    function dodge(e) {
+      if (e) e.preventDefault();
+      count++;
+      msg.textContent = phrases[(count - 1) % phrases.length];
+      msg.style.color = 'var(--accent)';
+      no.textContent = labels[Math.min(count, labels.length - 1)];
+      yes.style.transform = `scale(${Math.min(1 + count * 0.05, 1.22)})`;
+      const x = (Math.random() * 2 - 1) * 55;
+      const y = (Math.random() * 2 - 1) * 50;
+      const r = (Math.random() * 16 - 8).toFixed(1);
+      no.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px) rotate(${r}deg)`;
+    }
+
+    no.addEventListener('mouseenter', dodge);
+    no.addEventListener('touchstart', dodge, { passive: false });
+    no.addEventListener('click', dodge);
+
+    yes.addEventListener('click', () => {
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+      boom();
+    });
+
+    back.addEventListener('click', () => {
+      step2.classList.add('hidden');
+      step1.classList.remove('hidden');
+    });
+
+    let escolha = '', local = '';
+    const dia = document.getElementById('dia');
+    const hora = document.getElementById('hora');
+    const erro = document.getElementById('erro');
+    const zap = document.getElementById('zap');
+    const resumoEncontro = document.getElementById('resumo-encontro');
+    const resumoQuando = document.getElementById('resumo-quando');
+    const resumoLocal = document.getElementById('resumo-local');
+
+    function hojeISO() {
+      const agora = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return agora.getFullYear() + '-' + pad(agora.getMonth() + 1) + '-' + pad(agora.getDate());
+    }
+    dia.min = hojeISO();
+
+    function problemaAtual() {
+      if (!numeroDestino) return 'Falta o número de quem enviou o link 📱';
+      // Data passada tem prioridade no aviso, mesmo se faltar outra escolha
+      if (dia.value && dia.value < hojeISO()) return 'Essa data já passou 📅 Escolhe hoje ou um dia depois ❤️';
+      if (dia.value === hojeISO() && hora.value) {
+        const quandoHoje = new Date(dia.value + 'T' + hora.value);
+        if (!isNaN(quandoHoje) && quandoHoje <= new Date()) return 'Esse horário de hoje já passou ⏰ Escolhe um horário mais tarde ❤️';
+      }
+      if (!escolha) return 'Escolhe o rolê primeiro ❤️';
+      if (!local) return 'Escolhe o local 📍';
+      if (!dia.value || !hora.value) return 'Escolhe o dia e o horário 📅';
+      const quandoDate = new Date(dia.value + 'T' + hora.value);
+      if (isNaN(quandoDate)) return 'Essa data não existe 🤔';
+      if (quandoDate <= new Date()) return 'Esse dia/horário já passou ⏰ Escolhe um dia/horário depois de agora ❤️';
+      return '';
+    }
+
+    function linkZap() {
+      const data = dia.value.split('-').reverse().join('/');
+      const texto = 'Ela disse SIM pra sair! ❤️\n\n🎉 Rolê: ' + escolha + '\n📍 Local: ' + local + '\n📅 Dia: ' + data + ' às ' + hora.value + '\n\nÉ oficial então! ✨';
+      return 'https://wa.me/' + numeroDestino + '?text=' + encodeURIComponent(texto);
+    }
+
+    function atualizar() {
+      dia.min = hojeISO();
+      resumoEncontro.textContent = escolha || '—';
+      resumoLocal.textContent = local || '—';
+      let quando = '—';
+      if (dia.value) {
+        quando = dia.value.split('-').reverse().join('/');
+        if (hora.value) quando += ' às ' + hora.value;
+      }
+      resumoQuando.textContent = quando;
+
+      // Botão de confirmar fica sempre visível; o aviso diz o que falta
+      erro.textContent = problemaAtual() || 'Tudo pronto! É só confirmar 👇';
+    }
+
+    zap.addEventListener('click', function () {
+      atualizar();
+      const problema = problemaAtual();
+      if (problema) {
+        erro.textContent = problema;
+        erro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      window.open(linkZap(), '_blank', 'noopener');
+    });
+
+    document.querySelectorAll('.opcao').forEach(function (item) {
+      item.addEventListener('click', function () {
+        document.querySelectorAll('.opcao').forEach(function (o) { o.classList.remove('marcada'); });
+        item.classList.add('marcada');
+        escolha = item.dataset.opcao;
+        atualizar();
+      });
+    });
+    document.querySelectorAll('.chips').forEach(function (grupo) {
+      grupo.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          grupo.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('marcada'); });
+          chip.classList.add('marcada');
+          local = chip.dataset.valor;
+          atualizar();
+        });
+      });
+    });
+    dia.addEventListener('input', atualizar);
+    hora.addEventListener('input', atualizar);
+    atualizar();
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let parts = [];
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resize);
+    resize();
+
+    function boom() {
+      resize();
+      const cols = ['#e11d2e', '#2563eb', '#93c5fd', '#f8fafc', '#fb7185'];
+      parts = Array.from({ length: 80 }, (_, i) => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 100,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 14 - 4,
+        s: Math.random() * 7 + 4,
+        c: cols[i % cols.length],
+        r: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 10,
+        a: 1
+      }));
+      requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      parts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.r += p.vr; p.a -= 0.008;
+        if (p.a > 0 && p.y < canvas.height + 20) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.a);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r * Math.PI / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65);
+          ctx.restore();
+        }
+      });
+      if (alive) requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
