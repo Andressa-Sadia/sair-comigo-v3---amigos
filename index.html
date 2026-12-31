@@ -236,6 +236,10 @@
       <span class="chip" data-valor="Você escolhe">❤️ Você escolhe</span>
     </div>
 
+    <div class="fields" style="grid-template-columns:1fr;">
+      <label>🙋 Teu nome<input type="text" id="nome" placeholder="Como posso te chamar?" autocomplete="name" maxlength="60" required /></label>
+    </div>
+
     <div class="fields">
       <label>📅 Dia<input type="date" id="dia" /></label>
       <label>⏰ Horário<input type="time" id="hora" /></label>
@@ -243,6 +247,7 @@
 
     <div>
       <div class="row"><span style="color:var(--muted)">❤️ Status</span><strong>Saída confirmada</strong></div>
+      <div class="row"><span style="color:var(--muted)">🙋 Nome</span><strong id="resumo-nome">—</strong></div>
       <div class="row"><span style="color:var(--muted)">🎬 Rolê</span><strong id="resumo-encontro">—</strong></div>
       <div class="row"><span style="color:var(--muted)">📍 Local</span><strong id="resumo-local">—</strong></div>
       <div class="row"><span style="color:var(--muted)">📅 Quando</span><strong id="resumo-quando">—</strong></div>
@@ -264,7 +269,7 @@
       <span style="color:var(--muted)">(Spoiler: eu já estava contando com esse sim 😊)</span>
     </div>
 
-    <p id="erro" class="erro" style="margin-top:0.9rem;">Escolhe o rolê, o local, o dia e o horário ❤️</p>
+    <p id="erro" class="erro" style="margin-top:0.9rem;">Coloca teu nome e escolhe o rolê, o local, o dia e o horário ❤️</p>
     <button id="zap" type="button" class="btn-zap">Confirmar no WhatsApp 💌</button>
 
     <button id="back" type="button" class="btn-back">← Voltar para a pergunta</button>
@@ -414,6 +419,9 @@
     const resumoEncontro = document.getElementById('resumo-encontro');
     const resumoQuando = document.getElementById('resumo-quando');
     const resumoLocal = document.getElementById('resumo-local');
+    const nome = document.getElementById('nome');
+    const resumoNome = document.getElementById('resumo-nome');
+    function nomeLimpo() { return nome.value.replace(/\s+/g, ' ').trim(); }
 
     function hojeISO() {
       const agora = new Date();
@@ -430,6 +438,7 @@
         const quandoHoje = new Date(dia.value + 'T' + hora.value);
         if (!isNaN(quandoHoje) && quandoHoje <= new Date()) return 'Esse horário de hoje já passou ⏰ Escolhe um horário mais tarde ❤️';
       }
+      if (!nomeLimpo()) return 'Coloca teu nome pra eu saber quem respondeu 😊';
       if (!escolha) return 'Escolhe o rolê primeiro ❤️';
       if (!local) return 'Escolhe o local 📍';
       if (!dia.value || !hora.value) return 'Escolhe o dia e o horário 📅';
@@ -441,12 +450,13 @@
 
     function linkZap() {
       const data = dia.value.split('-').reverse().join('/');
-      const texto = 'Ela disse SIM pra sair! ❤️\n\n🎉 Rolê: ' + escolha + '\n📍 Local: ' + local + '\n📅 Dia: ' + data + ' às ' + hora.value + '\n\nÉ oficial então! ✨';
+      const texto = nomeLimpo() + ' disse SIM pra sair! ❤️\n\nNome: ' + nomeLimpo() + '\n🎉 Rolê: ' + escolha + '\n📍 Local: ' + local + '\n📅 Dia: ' + data + ' às ' + hora.value + '\n\nÉ oficial então! ✨';
       return 'https://wa.me/' + numeroDestino + '?text=' + encodeURIComponent(texto);
     }
 
     function atualizar() {
       dia.min = hojeISO();
+      resumoNome.textContent = nomeLimpo() || '—';
       resumoEncontro.textContent = escolha || '—';
       resumoLocal.textContent = local || '—';
       let quando = '—';
@@ -489,6 +499,7 @@
         });
       });
     });
+    nome.addEventListener('input', atualizar);
     dia.addEventListener('input', atualizar);
     hora.addEventListener('input', atualizar);
     atualizar();
